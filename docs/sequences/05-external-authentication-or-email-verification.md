@@ -19,8 +19,6 @@ git checkout 05-implementation
 
 따라서 `05-implementation`도 빈 TODO가 아니라 완성된 흐름을 단계별로 읽고 실행하는 실습 브랜치입니다.
 
-## 단계 구성
-
 ```text
 05-A Google OAuth2 로그인
 05-B SMTP 발송 결과 계약
