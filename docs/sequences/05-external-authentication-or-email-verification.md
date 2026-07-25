@@ -106,7 +106,7 @@ GET /auth/me
 `200`은 SMTP 서버가 요청을 수락했다는 증거입니다.
 받은 편지함 도착, 스팸 분류, 최종 배달까지 보장하지는 않습니다.
 
-Gmail SMTP에서는 `APP_RECOVERY_MAIL_FROM`과 `SPRING_MAIL_USERNAME`을 정확히 같게 둡니다. 두 값이 다르면 실제 주소나 secret을 출력하지 않고 애플리케이션 시작 단계에서 중단합니다. `200` 뒤에는 받은편지함·프로모션·스팸함과 Gmail 원본 보기의 SPF·DKIM·DMARC, From·Return-Path·mailed-by·signed-by를 수동 확인합니다.
+Gmail SMTP에서는 `SPRING_MAIL_USERNAME`을 From으로 사용합니다. 값이 비어 있으면 실제 주소나 secret을 출력하지 않고 애플리케이션 시작 단계에서 중단하며, `APP_RECOVERY_MAIL_FROM`은 Mailpit 등 Gmail이 아닌 SMTP의 From입니다. `200` 뒤에는 받은편지함·프로모션·스팸함과 Gmail 원본 보기의 SPF·DKIM·DMARC, From·Return-Path·mailed-by·signed-by를 수동 확인합니다.
 
 이 계약은 실패 원인을 눈으로 확인하는 실습용입니다.
 공개 서비스에서 `422`와 `429`를 그대로 노출하면 계정 존재 여부를 추측할 수 있으므로,
@@ -159,7 +159,7 @@ SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_REQUIRED
 
 Gmail SMTP를 사용한다면 Google 계정의 2단계 인증과 앱 비밀번호가 필요합니다.
 앱 비밀번호 16자리는 공백 없이 `SPRING_MAIL_PASSWORD`에 넣습니다.
-`APP_RECOVERY_MAIL_FROM`은 `SPRING_MAIL_USERNAME`과 같은 Gmail 주소를 사용합니다.
+`SPRING_MAIL_USERNAME`에 넣은 Gmail 주소가 From으로 사용됩니다. `APP_RECOVERY_MAIL_FROM`은 Gmail이 아닌 SMTP에서만 설정합니다.
 
 ## 실행
 
@@ -190,7 +190,7 @@ docker compose up -d
 - token hash, TTL, 일회성 사용, cooldown
 - token commit 이후 SMTP 호출
 - SMTP 성공 시 `200`
-- Gmail 발신자·인증 계정 정렬 fail-fast
+- Gmail 인증 계정의 From 적용과 빈 username fail-fast
 - 계정, cooldown, SMTP 실패별 `422/429/424`
 - 발송 실패 시 이번 요청의 미사용 token만 정리
 - 실제 외부 Google/SMTP 없이도 동작하는 단위·통합 테스트
