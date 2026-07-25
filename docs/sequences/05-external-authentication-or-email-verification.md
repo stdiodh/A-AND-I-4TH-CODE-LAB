@@ -15,9 +15,19 @@ git checkout 05-implementation
 - 실습 브랜치: `05-implementation`
 - 정답 브랜치: `05-answer`
 - 이전 기준: `04-answer`
-- 이번 동기화 이후 두 브랜치는 같은 실행 코드, 테스트, 설명 주석을 사용합니다.
 
-따라서 `05-implementation`도 빈 TODO가 아니라 완성된 흐름을 단계별로 읽고 실행하는 실습 브랜치입니다.
+`05-implementation`에는 다음 7개 핵심 메서드 본문만 `TODO`로 남아 있습니다.
+
+1. `Step01CustomOAuthUserService.normalizePrincipal`
+2. `Step02OAuthAccountService.handleOAuthLogin`
+3. `Step03OAuthLoginHandlers.onAuthenticationSuccess`
+4. `Step04LocalPasswordEnrollmentService.enroll`
+5. `Step05AccountRecoveryService.requestPasswordReset`
+6. `Step05AccountRecoveryService.confirmPasswordReset`
+7. `Step06SmtpRecoveryMailSender.sendPasswordResetMail`
+
+`05-answer`는 이 7개 메서드 본문을 모두 완성한 참고 구현입니다.
+7개 본문을 제외한 비-TODO 프로덕션 코드는 두 브랜치에서 동일하게 유지합니다.
 
 ```text
 05-A Google OAuth2 로그인
@@ -199,13 +209,16 @@ docker compose up -d
 
 ## 브랜치 동기화 확인
 
-두 브랜치는 학습 순서 표기와 설명 주석까지 같은 파일 트리를 유지합니다.
+두 브랜치의 전체 파일 트리는 같지 않습니다.
+diff는 위 7개 메서드 본문에만 있어야 하며, 그 밖의 비-TODO 프로덕션 코드는 같아야 합니다.
 
 ```bash
-git diff --exit-code 05-implementation..05-answer
+git diff --check 05-implementation..05-answer
+git diff 05-implementation..05-answer -- src/main
 ```
 
-출력이 없고 종료 코드가 `0`이면 동기화된 상태입니다.
+diff에서 7개 메서드 본문 밖의 프로덕션 코드 변경이 없고,
+`05-answer`에 `TODO`가 남아 있지 않은지 확인합니다.
 
 ## 완료 기준
 
@@ -216,7 +229,9 @@ git diff --exit-code 05-implementation..05-answer
 - `200/422/429/424`가 어느 경계의 결과인지 설명할 수 있습니다.
 - `200`이 최종 메일 배달 보장은 아니라는 점을 설명할 수 있습니다.
 - SMTP `200`과 Gmail 원본 헤더·스팸 분류의 증거 범위를 구분할 수 있습니다.
-- 두 브랜치의 파일 트리가 같고 `./gradlew test`가 통과합니다.
+- `05-implementation`에는 정확히 7개 메서드 본문 TODO만 있고, `05-answer`에는 TODO가 없습니다.
+- 7개 메서드 본문을 제외한 비-TODO 프로덕션 코드는 두 브랜치에서 같습니다.
+- TODO를 모두 구현한 뒤 `./gradlew test`가 통과합니다.
 
 ## 다음 시퀀스
 
