@@ -19,7 +19,7 @@
 
 ## 완료 기준
 
-- [ ] `NN-implementation`은 실행 가능한 starter입니다.
-- [ ] `NN-answer`는 비교 가능한 완성 흐름을 보여줍니다.
+- [ ] 기본 시퀀스의 `NN-implementation`은 실행 가능한 starter입니다. 09·10은 manifest에 implementation 브랜치가 없습니다.
+- [ ] 기본 시퀀스의 `NN-answer`는 비교 가능한 완성 흐름을 보여줍니다. 09·10은 `10-answer`가 실행·분석 가능한 완성 흐름을 보여줍니다.
 - [ ] `./gradlew test` 또는 해당 시퀀스의 검증 명령이 동작합니다.
 - [ ] manifest의 status와 실제 상태가 어긋나지 않습니다.

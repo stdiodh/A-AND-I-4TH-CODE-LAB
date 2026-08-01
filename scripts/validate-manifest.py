@@ -19,6 +19,10 @@ MANIFEST = ROOT / "docs" / "manifest" / "sequences.yml"
 README = ROOT / "README.md"
 SEQUENCE_DIR = ROOT / "docs" / "sequences"
 EXPECTED_IDS = {f"{index:02d}" for index in range(13)}
+ANSWER_ONLY_BRANCHES = {
+    "09": "10-answer",
+    "10": "10-answer",
+}
 REQUIRED_FIELDS = {
     "id",
     "title",
@@ -56,10 +60,10 @@ class Result:
         return any(issue.level == "WARN" for issue in self.issues)
 
 
-def strip_yaml_value(raw: str) -> str:
+def strip_yaml_value(raw: str) -> str | None:
     value = raw.strip()
     if value == "null":
-        return ""
+        return None
     if len(value) >= 2 and value[0] == value[-1] and value[0] in {'"', "'"}:
         return value[1:-1]
     return value
@@ -76,12 +80,12 @@ def add_issue(result: Result, level: str, path: Path, reason: str, hint: str) ->
     result.issues.append(Issue(level, relative_display(path), reason, hint))
 
 
-def parse_manifest() -> list[dict[str, str]]:
+def parse_manifest() -> list[dict[str, str | None]]:
     if not MANIFEST.exists():
         return []
 
-    sequences: list[dict[str, str]] = []
-    current: dict[str, str] | None = None
+    sequences: list[dict[str, str | None]] = []
+    current: dict[str, str | None] | None = None
     field_pattern = re.compile(r"^\s{4}([A-Za-z][A-Za-z0-9]*):\s*(.*)$")
 
     for line in MANIFEST.read_text(encoding="utf-8").splitlines():
@@ -116,10 +120,10 @@ def validate_manifest_exists(result: Result) -> None:
         )
 
 
-def validate_sequences(result: Result, sequences: list[dict[str, str]]) -> None:
-    by_id: dict[str, dict[str, str]] = {}
+def validate_sequences(result: Result, sequences: list[dict[str, str | None]]) -> None:
+    by_id: dict[str, dict[str, str | None]] = {}
     for sequence in sequences:
-        sequence_id = sequence.get("id", "")
+        sequence_id = sequence.get("id") or ""
         if sequence_id in by_id:
             add_issue(
                 result,
@@ -164,24 +168,60 @@ def validate_sequences(result: Result, sequences: list[dict[str, str]]) -> None:
         if not sequence:
             continue
 
-        expected_implementation = f"{sequence_id}-implementation"
-        expected_answer = f"{sequence_id}-answer"
-        if sequence.get("implementationBranch") != expected_implementation:
-            add_issue(
-                result,
-                "FAIL",
-                MANIFEST,
-                f"sequence {sequence_id} implementationBranch is {sequence.get('implementationBranch')!r}",
-                f"implementationBranch는 {expected_implementation}이어야 합니다.",
-            )
-        if sequence.get("answerBranch") != expected_answer:
-            add_issue(
-                result,
-                "FAIL",
-                MANIFEST,
-                f"sequence {sequence_id} answerBranch is {sequence.get('answerBranch')!r}",
-                f"answerBranch는 {expected_answer}이어야 합니다.",
-            )
+        branch_mode = sequence.get("branchMode", "standard")
+        answer_only_branch = ANSWER_ONLY_BRANCHES.get(sequence_id)
+        if answer_only_branch:
+            if branch_mode != "answer-only":
+                add_issue(
+                    result,
+                    "FAIL",
+                    MANIFEST,
+                    f"sequence {sequence_id} branchMode is {branch_mode!r}",
+                    "시퀀스 09와 10은 branchMode: answer-only를 사용합니다.",
+                )
+            if sequence.get("implementationBranch") is not None:
+                add_issue(
+                    result,
+                    "FAIL",
+                    MANIFEST,
+                    f"sequence {sequence_id} implementationBranch is {sequence.get('implementationBranch')!r}",
+                    "answer-only 시퀀스의 implementationBranch는 null이어야 합니다.",
+                )
+            if sequence.get("answerBranch") != answer_only_branch:
+                add_issue(
+                    result,
+                    "FAIL",
+                    MANIFEST,
+                    f"sequence {sequence_id} answerBranch is {sequence.get('answerBranch')!r}",
+                    f"answer-only 시퀀스 09와 10은 {answer_only_branch}을 함께 사용합니다.",
+                )
+        else:
+            expected_implementation = f"{sequence_id}-implementation"
+            expected_answer = f"{sequence_id}-answer"
+            if branch_mode != "standard":
+                add_issue(
+                    result,
+                    "FAIL",
+                    MANIFEST,
+                    f"sequence {sequence_id} branchMode is {branch_mode!r}",
+                    "09와 10 이외 시퀀스는 표준 브랜치 모드를 사용합니다.",
+                )
+            if sequence.get("implementationBranch") != expected_implementation:
+                add_issue(
+                    result,
+                    "FAIL",
+                    MANIFEST,
+                    f"sequence {sequence_id} implementationBranch is {sequence.get('implementationBranch')!r}",
+                    f"implementationBranch는 {expected_implementation}이어야 합니다.",
+                )
+            if sequence.get("answerBranch") != expected_answer:
+                add_issue(
+                    result,
+                    "FAIL",
+                    MANIFEST,
+                    f"sequence {sequence_id} answerBranch is {sequence.get('answerBranch')!r}",
+                    f"answerBranch는 {expected_answer}이어야 합니다.",
+                )
         if sequence.get("guideBranch") != "main":
             add_issue(
                 result,
@@ -191,7 +231,7 @@ def validate_sequences(result: Result, sequences: list[dict[str, str]]) -> None:
                 "토픽 레포의 가이드 브랜치는 main으로 고정합니다.",
             )
 
-        sequence_doc = sequence.get("sequenceDoc", "")
+        sequence_doc = sequence.get("sequenceDoc") or ""
         if not sequence_doc:
             continue
         sequence_path = ROOT / sequence_doc
