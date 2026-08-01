@@ -242,8 +242,9 @@ sequences:
     repoPath: "spring-boot-deployment-runtime-lab"
     repoUrl: "https://github.com/stdiodh/spring-boot-deployment-runtime-lab.git"
     guideBranch: "main"
-    implementationBranch: "09-implementation"
-    answerBranch: "09-answer"
+    branchMode: "answer-only"
+    implementationBranch: null
+    answerBranch: "10-answer"
     sequenceDoc: "docs/sequences/09-deployment-and-runtime-environment.md"
     visualLabPath: "docs/visual-lab/index.html"
     visualLabHubPath: "docs/visual-lab/index.html"
@@ -259,6 +260,8 @@ sequences:
       - "GitHub Actions와 Secrets 기반 배포 흐름을 설명한다."
     status: "ready"
     notes:
+      - "09와 10은 별도 starter 없이 10-answer의 완성된 실행 계약을 함께 사용합니다."
+      - "EC2 운영 Compose는 app, MySQL, Redis를 실행하고 app의 8080만 외부에 노출하며 Nginx는 후속 범위로 둡니다."
       - "운영 배포 검증은 GitHub Actions와 EC2 환경이 필요합니다."
       - "Docker/Runtime Visual Lab은 main 브랜치의 docs/visual-lab/index.html에 있습니다."
 
@@ -269,7 +272,8 @@ sequences:
     repoPath: "spring-boot-deployment-runtime-lab"
     repoUrl: "https://github.com/stdiodh/spring-boot-deployment-runtime-lab.git"
     guideBranch: "main"
-    implementationBranch: "10-implementation"
+    branchMode: "answer-only"
+    implementationBranch: null
     answerBranch: "10-answer"
     sequenceDoc: "docs/sequences/10-cicd-and-operations-automation.md"
     visualLabPath: "docs/visual-lab/index.html"
@@ -286,6 +290,9 @@ sequences:
       - "배포 성공 판정에 verify 단계가 필요한 이유를 설명한다."
     status: "ready"
     notes:
+      - "09와 10은 별도 starter 없이 10-answer의 완성된 실행 계약을 함께 사용합니다."
+      - "10-answer에 포함된 commit의 deploy-vX.Y.Z annotated tag push만 운영 배포를 시작합니다."
+      - "운영 APP_IMAGE는 tag 대상의 정확한 40자리 commit SHA로 고정하며 latest를 사용하지 않습니다."
       - "운영 자동화 검증은 GitHub Actions와 EC2 환경이 필요합니다."
       - "CI/CD Deployment Visual Lab은 main 브랜치의 docs/visual-lab/index.html에 있습니다."
 

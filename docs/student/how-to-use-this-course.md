@@ -19,7 +19,7 @@
 
 ## 실습 시작
 
-항상 `NN-implementation` 브랜치에서 시작합니다.
+기본 시퀀스는 `NN-implementation` 브랜치에서 시작합니다.
 GitHub 원격 default branch 상태가 실습 시작 기준과 다를 수 있으므로 clone 뒤에는 시퀀스 번호가 붙은 implementation 브랜치를 명시적으로 checkout합니다.
 
 ```bash
@@ -39,6 +39,14 @@ git clone https://github.com/stdiodh/spring-boot-rest-crud-lab.git
 cd spring-boot-rest-crud-lab
 git checkout 01-implementation
 git checkout -b <이름>
+```
+
+09·10 배포 시퀀스는 별도 starter가 없는 예외입니다. 두 시퀀스 모두 완성된 실행 계약이 있는 `10-answer`를 사용합니다.
+
+```bash
+git clone https://github.com/stdiodh/spring-boot-deployment-runtime-lab.git
+cd spring-boot-deployment-runtime-lab
+git checkout 10-answer
 ```
 
 ## 실행과 테스트
@@ -84,6 +92,7 @@ http://localhost:8080
 
 처음부터 정답 브랜치를 보지 않습니다.
 막혔거나 실습을 마친 뒤에만 같은 번호의 `NN-answer`와 비교합니다.
+09·10은 answer-only 시퀀스이므로 이 diff 비교 없이 `10-answer`의 실행·배포 흐름을 확인합니다.
 
 ```bash
 git fetch origin

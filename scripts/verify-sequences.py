@@ -223,11 +223,15 @@ def check_sequence(sequence: dict[str, str | None], run_tests: bool) -> Sequence
     if not (repo / ".git").exists():
         result.add("WARN", f"repoPath is not a git checkout: {repo_path}")
 
+    branch_mode = sequence.get("branchMode") or "standard"
     branch_refs: dict[str, tuple[str, str]] = {}
     for field_name in BRANCH_FIELDS:
         branch = sequence.get(field_name)
         if not branch:
-            result.add("FAIL", f"{field_name} field missing or null")
+            if branch_mode == "answer-only" and field_name == "implementationBranch":
+                result.add("INFO", "implementationBranch: null (answer-only)")
+            else:
+                result.add("FAIL", f"{field_name} field missing or null")
             continue
         ref = resolve_branch_ref(repo, branch)
         if ref:

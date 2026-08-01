@@ -28,7 +28,7 @@ Check:
 - Did the change avoid modifying sequence status without explicit instruction?
 - Are `docs/curriculum/*`, `docs/guides/*`, and `docs/sequences/*` respected?
 - Are topic repos referenced rather than copied in full?
-- Are `NN-implementation` and `NN-answer` branch meanings clear when sequence work is discussed?
+- Are the standard `NN-implementation` / `NN-answer` meanings and the 09·10 `10-answer` exception clear when sequence work is discussed?
 
 ## 4. Visual Lab Review Checklist
 
