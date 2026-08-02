@@ -97,10 +97,10 @@ For this repository:
 - Do not turn central `docs` into a detailed theory repository.
 - Do not change `docs/sequences/*` scope or status without explicit user request.
 - Do not start the next sequence without user approval.
-- Keep `1 sequence = 1 branch = 1 PR` as the standard operating model; sequences 09 and 10 are one shared `10-answer` deployment stream and one PR unit.
+- Keep `1 sequence = 1 branch = 1 PR` as the standard operating model for topic implementation. Sequences 09 and 10 are answer-only, but 09 uses `09-answer` and 10 uses `10-answer` as separate implementation units. An explicitly requested central contract-only update may reconcile both coupled sequences in one PR.
 - Use `NN-implementation` for student starter branches.
 - Use `NN-answer` for instructor comparison or answer branches.
-- Treat sequences 09 and 10 as the explicit answer-only exception: both use `10-answer`, have no implementation branch, and keep `main` as the guide/default branch.
+- Treat sequences 09 and 10 as the explicit answer-only exception: 09 uses `09-answer`, 10 uses `10-answer`, neither has an implementation branch, and `main` remains the guide/default branch.
 - Keep topic repository `main` branches as guide branches, not student starter branches.
 - Do not use legacy `implementation` or `answer` branch names in new student-facing instructions.
 - If legacy `implementation` or `answer` branches still exist, document them as deprecated and leave deletion/default-branch changes as manual GitHub actions.

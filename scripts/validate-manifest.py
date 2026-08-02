@@ -20,7 +20,7 @@ README = ROOT / "README.md"
 SEQUENCE_DIR = ROOT / "docs" / "sequences"
 EXPECTED_IDS = {f"{index:02d}" for index in range(13)}
 ANSWER_ONLY_BRANCHES = {
-    "09": "10-answer",
+    "09": "09-answer",
     "10": "10-answer",
 }
 REQUIRED_FIELDS = {
@@ -193,7 +193,7 @@ def validate_sequences(result: Result, sequences: list[dict[str, str | None]]) -
                     "FAIL",
                     MANIFEST,
                     f"sequence {sequence_id} answerBranch is {sequence.get('answerBranch')!r}",
-                    f"answer-only 시퀀스 09와 10은 {answer_only_branch}을 함께 사용합니다.",
+                    f"answer-only 시퀀스 {sequence_id}의 answerBranch는 {answer_only_branch}이어야 합니다.",
                 )
         else:
             expected_implementation = f"{sequence_id}-implementation"

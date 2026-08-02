@@ -9,7 +9,7 @@
 | 기간 | 2026.06 ~ 진행 중 |
 | 대상 | A&I 4기 백엔드 코드랩 수강생, 멘토, 운영자 |
 | 역할 | 13개 학습 시퀀스 구성, 토픽 레포 연결, 브랜치 기반 실습 흐름 설계, 문서 산출물 표준화, 수업 전 점검 기준 정리 |
-| 핵심 성과 | 표준 시퀀스는 `NN-implementation`에서 실습하고 `NN-answer`와 diff로 회고합니다. 09·10은 배포 실행에 집중하도록 `10-answer`를 함께 사용하는 answer-only 예외로 고정했습니다. |
+| 핵심 성과 | 표준 시퀀스는 `NN-implementation`에서 실습하고 `NN-answer`와 diff로 회고합니다. 09·10은 별도 starter 없이 각각 `09-answer`, `10-answer`를 사용하는 answer-only 예외로 고정했습니다. |
 | 검증 기준 | manifest, 학생 안내, 멘토 체크리스트, Codex 작업 규칙, 각 토픽 레포의 실행·테스트 명령을 한 곳에서 확인할 수 있게 구성했습니다. |
 
 ## 2. 왜 만들었나
@@ -25,7 +25,7 @@ A&I 4기 백엔드 코드랩은 여러 토픽 레포로 나뉘어 운영됩니�
 | 영역 | 기여 |
 | :--- | :--- |
 | 커리큘럼 설계 | prerequisite부터 REST CRUD, DB, 인증, 테스트, Redis, 실시간 통신, 배포, 리팩터링, 이벤트 기반 처리까지 이어지는 13개 시퀀스를 정리했습니다. |
-| 브랜치 전략 | 표준 시퀀스는 `NN-implementation`과 `NN-answer`를 분리하고, 09·10은 별도 starter 없이 `10-answer`를 실행·배포 기준으로 사용합니다. |
+| 브랜치 전략 | 표준 시퀀스는 `NN-implementation`과 `NN-answer`를 분리하고, 09·10은 별도 starter 없이 각각 `09-answer`, `10-answer`를 실행·배포 기준으로 사용합니다. |
 | 문서 표준화 | 각 토픽 레포가 `README.md`, `docs/theory.md`, `docs/implementation.md`, `docs/checklist.md`, `docs/visual-lab` 구조를 따르도록 기준을 정리했습니다. |
 | 수업 운영 | 멘토가 수업 전후로 확인할 브랜치, 실행 명령, 테스트 명령, 문서 누락 여부를 체크리스트로 관리했습니다. |
 | 자동화 작업 기준 | Codex가 수정 가능한 범위와 수정하면 안 되는 범위를 분리해 레거시 정리와 문서 개선 작업을 안전하게 진행할 수 있도록 했습니다. |
@@ -37,7 +37,7 @@ A&I 4기 백엔드 코드랩은 여러 토픽 레포로 나뉘어 운영됩니�
 
 - 중앙 허브는 전체 수업 순서와 토픽 레포 연결 정보를 관리합니다.
 - 학생은 표준 시퀀스에서 각 토픽 레포의 `NN-implementation` 브랜치로 실습을 시작합니다.
-- 구현을 마친 뒤 `NN-answer` 브랜치와 diff를 비교합니다. 09·10은 이 흐름 대신 `10-answer`의 완성된 실행·배포 계약을 확인합니다.
+- 구현을 마친 뒤 `NN-answer` 브랜치와 diff를 비교합니다. 09·10은 starter diff 대신 각 answer 브랜치를 실행하고, `09-answer..10-answer` diff로 HTTP에서 HTTPS로 바뀌는 계약을 확인합니다.
 - 멘토는 manifest와 checklist를 기준으로 수업 전 브랜치, 문서, 실행 명령을 점검합니다.
 - Codex는 agent guide를 기준으로 문서와 레거시 파일을 정리하되, 학생 실습 흐름을 바꾸지 않습니다.
 
@@ -57,7 +57,7 @@ A&I 4기 백엔드 코드랩은 여러 토픽 레포로 나뉘어 운영됩니�
 | 07 | Redis Cache | cache-aside 패턴, cache miss, cache hit, cache invalidation 흐름을 실습합니다. |
 | 08 | Realtime WebSocket | WebSocket/STOMP 기반 connect, subscribe, send, receive 흐름을 구현합니다. |
 | 09 | Docker Runtime | jar, Dockerfile, compose, profile을 기준으로 로컬 실행 환경을 정리합니다. |
-| 10 | CI/CD Deployment | GitHub Actions, secret, deploy script, verify 단계로 배포 흐름을 구성합니다. |
+| 10 | CI/CD Deployment | 기존 tag CI/CD에 Nginx, 도메인, 인증서 수명주기와 HTTPS 검증을 연결합니다. |
 | 11 | Refactoring Foundation | Before/After 구조를 비교하고 테스트로 동작 보존을 확인합니다. |
 | 12 | Event Driven | 이벤트 발행, 소비, 후속 작업 분리를 주문 생성 시나리오와 연결합니다. |
 
@@ -68,10 +68,12 @@ A&I 4기 백엔드 코드랩은 여러 토픽 레포로 나뉘어 운영됩니�
 ![브랜치 기반 학습 흐름](./docs/assets/diagrams/branch-strategy.png)
 
 학생은 안내 문서를 읽은 뒤 각 토픽 레포에서 실습 브랜치로 이동합니다.
-09·10 배포 시퀀스는 예외로, 두 시퀀스 모두 `10-answer`를 사용하며 `main`은 계속 가이드/default 브랜치로 유지합니다.
-운영 배포는 `10-answer`에 포함된 commit에 `deploy-vX.Y.Z` 형식의 annotated tag를 push할 때만 시작합니다.
+09·10 배포 시퀀스는 예외로, 09는 `09-answer`, 10은 `10-answer`를 사용하며 `main`은 계속 가이드/default 브랜치로 유지합니다.
+`09-answer`는 Docker Compose로 app·MySQL·Redis를 실행하고 app의 `8080`을 직접 노출하는 HTTP 배포 기준입니다.
+`10-answer`는 이 기준 위에 Nginx reverse proxy, 도메인, 인증서 발급·갱신과 HTTPS 검증을 추가합니다.
+HTTPS 운영 배포는 `10-answer`에 포함된 commit에 `deploy-https-vX.Y.Z` 형식의 새 annotated tag를 push할 때만 시작합니다. 09의 기존 `deploy-vX.Y.Z` HTTP tag 계열과 분리합니다.
 EC2에서는 `latest`가 아닌 정확한 40자리 commit SHA로 고정한 app image와 MySQL·Redis를 Docker Compose로 실행합니다.
-app의 `8080`만 외부에 노출하고, Nginx·도메인·HTTPS는 후속 범위로 둡니다.
+10 시퀀스에서는 app의 `8080`을 외부에 직접 노출하지 않고 Nginx의 `80`, `443`을 통해 접근합니다.
 
 ```bash
 # 예시: 01 REST CRUD 실습 시작
@@ -103,7 +105,7 @@ git diff 01-implementation..01-answer
 
 | 문제 | 원인 | 해결 | 문서 |
 | :--- | :--- | :--- | :---: |
-| 토픽 레포마다 수업 시작 방식이 달라질 수 있음 | 각 레포가 독립적으로 관리되면 시작 브랜치와 정답 브랜치 안내가 어긋날 수 있습니다. | 표준 `NN-implementation` / `NN-answer` 규칙과 09·10의 `10-answer` 예외를 중앙 manifest에 고정했습니다. | [보기](./docs/manifest/sequences.yml) |
+| 토픽 레포마다 수업 시작 방식이 달라질 수 있음 | 각 레포가 독립적으로 관리되면 시작 브랜치와 정답 브랜치 안내가 어긋날 수 있습니다. | 표준 `NN-implementation` / `NN-answer` 규칙과 09·10의 `09-answer` / `10-answer` 예외를 중앙 manifest에 고정했습니다. | [보기](./docs/manifest/sequences.yml) |
 | 문서가 길어질수록 학생이 먼저 읽을 파일을 찾기 어려움 | theory, implementation, checklist, visual 자료가 레포마다 다른 위치에 있으면 수업 진입 비용이 커집니다. | 모든 토픽 레포의 문서 산출물 구조를 같은 순서로 정리했습니다. | [보기](./docs/student/how-to-use-this-course.md) |
 | 수업 전 점검 항목이 멘토마다 달라질 수 있음 | 실행 명령, 테스트 명령, 브랜치 확인을 개인 경험에 의존하면 누락이 생길 수 있습니다. | 멘토 체크리스트에 수업 전후 점검 기준과 answer 비교 흐름을 정리했습니다. | [보기](./docs/instructor/checklist.md) |
 | 자동화 에이전트가 실습 흐름을 깨뜨릴 수 있음 | 레거시 정리와 문서 수정 과정에서 학생 시작 브랜치나 정답 브랜치가 잘못 바뀔 수 있습니다. | Codex 작업 규칙에 수정 가능 범위, 금지 사항, 검증 규칙을 분리했습니다. | [보기](./docs/agent/codex-behavior-guide.md) |
@@ -116,7 +118,7 @@ git diff 01-implementation..01-answer
 | 항목 | 검증 기준 |
 | :--- | :--- |
 | 시퀀스 정합성 | `docs/manifest/sequences.yml`에 모든 수업 순서, 토픽 레포, 브랜치, 실행 명령, 테스트 명령이 정리되어 있어야 합니다. |
-| 브랜치 정합성 | 표준 시퀀스는 `main`, `NN-implementation`, `NN-answer` 흐름을 따르고, 09·10은 `main`, `10-answer`만 사용해야 합니다. |
+| 브랜치 정합성 | 표준 시퀀스는 `main`, `NN-implementation`, `NN-answer` 흐름을 따르고, 09·10은 각각 `main`과 `09-answer`, `main`과 `10-answer`만 사용해야 합니다. |
 | 문서 산출물 | 각 토픽 레포는 `README.md`, `docs/theory.md`, `docs/implementation.md`, `docs/checklist.md`를 제공해야 합니다. |
 | Visual Lab | 시각 자료가 있는 수업은 manifest와 실제 `docs/visual-lab` 경로가 일치해야 합니다. |
 | 실습 가능성 | 각 토픽 레포의 `runCommand`와 `testCommand`가 README와 manifest에서 같은 기준으로 안내되어야 합니다. |
@@ -164,7 +166,7 @@ git submodule update --remote --merge
 | 구분 | 기술 | 사용 범위 |
 | :--- | :--- | :--- |
 | Version Control | Git, GitHub Submodule | 여러 토픽 레포를 중앙 허브에서 연결하고 submodule pointer로 수업 기준 버전을 고정합니다. |
-| Branch Strategy | `main`, `NN-implementation`, `NN-answer`, answer-only | 표준 실습·회고 흐름과 09·10의 `10-answer` 단일 실행 흐름을 관리합니다. |
+| Branch Strategy | `main`, `NN-implementation`, `NN-answer`, answer-only | 표준 실습·회고 흐름과 09·10의 시퀀스별 answer-only 실행 흐름을 관리합니다. |
 | Documentation | Markdown, YAML | README, manifest, 학생 안내, 멘토 체크리스트, Codex 작업 규칙을 문서로 관리합니다. |
 | Diagram | draw.io, PNG | 커리큘럼 흐름, 브랜치 전략, 문서 산출물 구조를 시각 자료로 제공합니다. |
 | Backend Labs | Java, Spring Boot, Gradle | 각 토픽 레포의 API 구현, 실행, 테스트 실습 기준으로 사용합니다. |

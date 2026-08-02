@@ -28,7 +28,7 @@ Check:
 - Did the change avoid modifying sequence status without explicit instruction?
 - Are `docs/curriculum/*`, `docs/guides/*`, and `docs/sequences/*` respected?
 - Are topic repos referenced rather than copied in full?
-- Are the standard `NN-implementation` / `NN-answer` meanings and the 09·10 `10-answer` exception clear when sequence work is discussed?
+- Are the standard `NN-implementation` / `NN-answer` meanings and the 09·10 `09-answer` / `10-answer` exceptions clear when sequence work is discussed?
 
 ## 4. Visual Lab Review Checklist
 
@@ -41,7 +41,7 @@ Check:
 - Does the implementation use HTML, CSS, and Vanilla JavaScript only?
 - Is detailed theory kept out of central HTML?
 - Are source docs and source code linked?
-- Does each sequence link to the matching `NN-implementation` and `NN-answer` branches?
+- Does each standard sequence link to the matching `NN-implementation` and `NN-answer` branches, while answer-only 09·10 use only `09-answer` and `10-answer`?
 - Does each focus flow match the target sequence's `NN-answer` branch?
 - For sequence 02, does the DB Access representative flow match the expected path?
 

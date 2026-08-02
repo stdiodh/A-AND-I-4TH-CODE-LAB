@@ -77,7 +77,7 @@ spring-boot-db-access-lab/docs/visual-lab/sequences/02/index.html
 
 ## 6. 시퀀스별 브랜치 기준
 
-모든 시퀀스는 아래 브랜치 기준을 따른다.
+표준 시퀀스는 아래 브랜치 기준을 따른다.
 
 ```text
 NN-implementation
@@ -90,6 +90,8 @@ NN-answer
 ```
 
 `NN`은 중앙 `docs/sequences` 문서 번호와 같아야 한다.
+
+시퀀스 09·10은 manifest의 `answer-only` 예외를 따른다. 별도 starter를 만들지 않고 각각 `09-answer`, `10-answer`의 실제 실행 상태와 두 상태 사이의 HTTP→HTTPS 변화를 근거로 삼되, 브랜치 이름은 학생 화면과 데이터에 노출하지 않는다.
 
 theory와 Visual Lab의 코드 근거를 작성할 때는 guide, `NN-implementation`, `NN-answer`의 실제 파일을 모두 대조한다. starter가 TODO인 코드를 완성된 현재 코드처럼 보여주지 않고, answer에만 있는 조각은 `완성 뒤 확인할 모양` 또는 `구현 목표`로 범위를 밝힌다. 브랜치 이름은 학생 화면과 데이터에 노출하지 않는다.
 
