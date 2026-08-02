@@ -9,7 +9,7 @@ git branch --show-current
 ```
 
 기본 시퀀스는 현재 수업 번호와 같은 `NN-implementation`인지 확인합니다.
-09·10은 두 시퀀스 모두 `10-answer`인지 확인합니다.
+09는 `09-answer`, 10은 `10-answer`인지 확인합니다.
 
 ## 2. 실행 위치 확인
 
@@ -62,7 +62,7 @@ http://localhost:8080/swagger
 ## 7. 마지막에 정답과 비교
 
 정답 브랜치는 처음부터 보는 자료가 아니라 비교용입니다.
-09·10은 answer-only 시퀀스이므로 `10-answer` 자체가 실행·분석 기준이며 아래 diff를 사용하지 않습니다.
+09·10은 answer-only 시퀀스이므로 각각 `09-answer`, `10-answer` 자체가 실행·분석 기준이며 아래 diff를 사용하지 않습니다.
 
 ```bash
 git fetch origin

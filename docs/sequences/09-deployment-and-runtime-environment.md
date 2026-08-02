@@ -17,16 +17,16 @@
 ## 사용 브랜치
 
 ```bash
-git checkout 10-answer
+git checkout 09-answer
 ```
 
-09·10은 별도 starter 브랜치를 두지 않습니다. 이 시퀀스에서는 `10-answer`에 완성된 Docker Runtime 계약을 실행하고 분석합니다.
+09는 별도 starter 브랜치를 두지 않습니다. 이 시퀀스에서는 `09-answer`에 완성된 Docker Runtime과 HTTP 배포 계약을 실행하고 분석합니다.
 
 ## 실습 전 확인
 
 - 토픽 레포: `spring-boot-deployment-runtime-lab`
 - 가이드 브랜치: `main`
-- 실행·분석 브랜치: `10-answer`
+- 실행·분석 브랜치: `09-answer`
 - 이전 기준: `08-answer`
 - Docker가 실행 가능해야 합니다.
 - 실제 운영 비밀번호, JWT secret, OAuth secret, SMTP password는 코드에 쓰지 않습니다.
@@ -67,8 +67,8 @@ docker compose \
 ```
 
 EC2에서는 `app`, `mysql`, `redis`만 Docker Compose로 실행합니다.
-외부에는 현재 app의 `8080`만 노출하고 MySQL `3306`과 Redis `6379`는 공개하지 않습니다.
-Nginx, 도메인, HTTPS는 이 시퀀스의 후속 범위입니다.
+외부에는 app의 `8080`만 노출하고 MySQL `3306`과 Redis `6379`는 공개하지 않습니다.
+이 구성이 09의 배포된 HTTP 기준입니다. Nginx, 도메인, 인증서와 HTTPS는 다음 `10-answer`에서 추가합니다.
 
 ## 테스트 방법
 
@@ -118,6 +118,8 @@ docker compose \
 - 로컬 `bootRun` 실행 결과
 - Docker image 또는 jar 빌드 결과
 - 운영 profile에서 환경변수가 주입되는지 확인
+- `http://<EC2_HOST>:8080/actuator/health/readiness`
+- `http://<EC2_HOST>:8080/swagger-ui/index.html`
 
 ## 자주 발생하는 문제
 
@@ -138,7 +140,7 @@ docker compose \
 
 ## 브랜치 확인 방법
 
-별도 implementation 브랜치와 diff하지 않습니다. `10-answer`가 09 Docker Runtime과 10 CI/CD의 공통 완성 기준입니다.
+별도 implementation 브랜치와 diff하지 않습니다. `09-answer`가 09 Docker Runtime과 HTTP 배포의 완성 기준입니다.
 
 ```bash
 git branch --show-current

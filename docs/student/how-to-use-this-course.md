@@ -41,11 +41,22 @@ git checkout 01-implementation
 git checkout -b <이름>
 ```
 
-09·10 배포 시퀀스는 별도 starter가 없는 예외입니다. 두 시퀀스 모두 완성된 실행 계약이 있는 `10-answer`를 사용합니다.
+09·10 배포 시퀀스는 별도 starter가 없는 예외입니다. 09는 HTTP 배포 기준인 `09-answer`, 10은 Nginx와 HTTPS를 추가한 `10-answer`를 사용합니다.
 
 ```bash
 git clone https://github.com/stdiodh/spring-boot-deployment-runtime-lab.git
 cd spring-boot-deployment-runtime-lab
+```
+
+09 Docker Runtime을 확인할 때:
+
+```bash
+git checkout 09-answer
+```
+
+10 Nginx + HTTPS를 확인할 때:
+
+```bash
 git checkout 10-answer
 ```
 
@@ -92,7 +103,7 @@ http://localhost:8080
 
 처음부터 정답 브랜치를 보지 않습니다.
 막혔거나 실습을 마친 뒤에만 같은 번호의 `NN-answer`와 비교합니다.
-09·10은 answer-only 시퀀스이므로 이 diff 비교 없이 `10-answer`의 실행·배포 흐름을 확인합니다.
+09·10은 answer-only 시퀀스이므로 starter와의 diff는 없습니다. 각 브랜치를 실행하고 `09-answer..10-answer` diff로 HTTP에서 HTTPS로 바뀌는 계약을 확인합니다.
 
 ```bash
 git fetch origin

@@ -244,7 +244,7 @@ sequences:
     guideBranch: "main"
     branchMode: "answer-only"
     implementationBranch: null
-    answerBranch: "10-answer"
+    answerBranch: "09-answer"
     sequenceDoc: "docs/sequences/09-deployment-and-runtime-environment.md"
     visualLabPath: "docs/visual-lab/index.html"
     visualLabHubPath: "docs/visual-lab/index.html"
@@ -257,11 +257,12 @@ sequences:
     learningGoals:
       - "Spring Boot jar를 Docker 실행 단위로 묶는다."
       - "운영 profile과 환경변수 주입 흐름을 이해한다."
-      - "GitHub Actions와 Secrets 기반 배포 흐름을 설명한다."
+      - "EC2에 배포된 HTTP 기준의 컨테이너 상태와 로그를 확인한다."
     status: "ready"
     notes:
-      - "09와 10은 별도 starter 없이 10-answer의 완성된 실행 계약을 함께 사용합니다."
-      - "EC2 운영 Compose는 app, MySQL, Redis를 실행하고 app의 8080만 외부에 노출하며 Nginx는 후속 범위로 둡니다."
+      - "09는 별도 starter 없이 09-answer의 완성된 HTTP 실행·배포 계약을 사용합니다."
+      - "EC2 운영 Compose는 app, MySQL, Redis를 실행하고 app의 8080만 외부에 노출합니다."
+      - "Nginx, 도메인, 인증서와 HTTPS는 10-answer에서 추가합니다."
       - "운영 배포 검증은 GitHub Actions와 EC2 환경이 필요합니다."
       - "Docker/Runtime Visual Lab은 main 브랜치의 docs/visual-lab/index.html에 있습니다."
 
@@ -287,12 +288,15 @@ sequences:
     learningGoals:
       - "build, test, deploy, verify 자동화 순서를 이해한다."
       - "workflow와 shell script의 책임을 분리한다."
-      - "배포 성공 판정에 verify 단계가 필요한 이유를 설명한다."
+      - "Nginx reverse proxy와 도메인 기반 HTTPS 경계를 구성한다."
+      - "인증서 발급·갱신과 HTTPS verify가 필요한 이유를 설명한다."
     status: "ready"
     notes:
-      - "09와 10은 별도 starter 없이 10-answer의 완성된 실행 계약을 함께 사용합니다."
-      - "10-answer에 포함된 commit의 deploy-vX.Y.Z annotated tag push만 운영 배포를 시작합니다."
+      - "10은 별도 starter 없이 10-answer에서 09-answer의 HTTP 기준에 Nginx와 HTTPS를 추가합니다."
+      - "10-answer에 포함된 commit의 새 deploy-https-vX.Y.Z annotated tag push만 HTTPS 운영 배포를 시작합니다."
       - "운영 APP_IMAGE는 tag 대상의 정확한 40자리 commit SHA로 고정하며 latest를 사용하지 않습니다."
+      - "외부 요청은 Nginx의 80·443을 통하고 app의 8080은 직접 노출하지 않습니다."
+      - "도메인 DNS, 인증서 발급·갱신, HTTPS readiness 검증을 운영 계약에 포함합니다."
       - "운영 자동화 검증은 GitHub Actions와 EC2 환경이 필요합니다."
       - "CI/CD Deployment Visual Lab은 main 브랜치의 docs/visual-lab/index.html에 있습니다."
 

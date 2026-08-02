@@ -22,7 +22,7 @@
 - 기존 문서는 Problem -> Analyze -> Action -> Result 흐름으로 다듬되, 문서 수를 늘리지 않습니다.
 - 사용자 요청 없이 GitHub 원격 default branch를 직접 바꾸지 않습니다.
 - 원격 default branch 변경이 필요하면 manifest와 강사용 checklist에 기록하고, 사용자가 명시적으로 요청한 경우에만 변경 후 결과를 검증합니다.
-- 브랜치는 manifest를 기준으로 선택하며, 09·10은 별도 starter를 만들지 않고 두 시퀀스 모두 `10-answer`를 사용합니다.
+- 브랜치는 manifest를 기준으로 선택하며, 09·10은 별도 starter를 만들지 않고 각각 `09-answer`, `10-answer`를 사용합니다.
 
 ## 코드 변경 시
 

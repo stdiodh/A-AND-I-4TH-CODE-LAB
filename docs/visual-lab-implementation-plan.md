@@ -87,7 +87,7 @@ https://github.com/stdiodh/spring-boot-db-access-lab/tree/02-answer
 Visual Lab은 `02-answer`만을 위한 페이지가 아니다.
 `00`부터 `12`까지 각 시퀀스의 실제 학습 질문과 시스템 경로를 같은 시각 문법으로 연결한다.
 
-모든 시퀀스는 아래 브랜치 규칙을 유지한다.
+표준 시퀀스는 아래 브랜치 규칙을 유지한다.
 
 ```text
 NN-implementation
@@ -98,6 +98,8 @@ NN-answer
 -> 완성 흐름을 검수하는 참고 브랜치
 -> 화면과 데이터에는 브랜치명이나 완성 구현 코드를 직접 노출하지 않음
 ```
+
+시퀀스 09·10은 manifest의 `answer-only` 예외다. 각각의 완성 실행 상태와 HTTP→HTTPS 전환 차이를 검수 근거로 사용하며, 브랜치명과 완성 구현 전체는 화면 데이터에 노출하지 않는다.
 
 시퀀스별 콘텐츠 확장 순서:
 
@@ -122,7 +124,7 @@ NN-answer
 ```
 
 루트 push가 인증 문제로 실패하면 다음 작업 전에 미완료 상태를 보고한다.
-학생용 `NN-implementation`과 비교용 브랜치의 범위는 임의로 변경하지 않는다.
+표준 시퀀스의 학생용 `NN-implementation`과 비교용 브랜치 범위, 09·10의 answer-only 범위는 임의로 변경하지 않는다.
 
 ## 6. 구현 원칙
 
@@ -505,7 +507,7 @@ compact context bar
 - scenario, route, control을 선택해 전체 DOM이 다시 렌더링돼도 `data-focus-key`로 focus를 복원한다.
 - 선택 step의 Problem, Concept, Action, Check와 `codePointIds`를 evidence 영역에 연결한다.
 - 코드 근거는 파일 경로 tag 대신 짧은 학생용 설명 또는 올바른 주석, 실제 핵심 코드 3~12줄, 바뀌는 상태 한 문장 순서로 보여준다.
-- theory와 코드 근거는 해당 시퀀스의 guide·implementation·answer branch를 대조한다. starter의 TODO나 완성 뒤 코드라면 그 범위를 학생에게 숨기지 않는다.
+- theory와 코드 근거는 표준 시퀀스의 guide·implementation·answer branch를 대조한다. 09·10은 guide와 두 answer-only 실행 상태를 대조한다. starter의 TODO나 완성 뒤 코드라면 그 범위를 학생에게 숨기지 않는다.
 - before/after는 실제 값, row·collection, 인증 주체, 연결·구독, build artifact, 실패 gate 또는 assertion 결과를 쓴다. `호출 전/후 책임` 같은 틀 문장은 validator가 실패시킨다.
 - 모든 scenario는 명시적 theory anchor를 가리키는 `theoryRef`와 `{ prompt, hint }` reflection을 가진다.
 - responsibility와 concept는 context drawer에, glossary와 문서는 접을 수 있는 reference shelf에 둔다.

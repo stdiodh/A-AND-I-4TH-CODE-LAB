@@ -1,6 +1,6 @@
 # Learning Path
 
-오늘 시퀀스 번호를 확인한 뒤, 아래 표의 브랜치를 사용합니다. 09·10은 별도 starter 없이 모두 `10-answer`에서 실행·분석합니다.
+오늘 시퀀스 번호를 확인한 뒤, 아래 표의 브랜치를 사용합니다. 09·10은 별도 starter 없이 각각 `09-answer`, `10-answer`에서 실행·분석합니다.
 
 | Sequence | Topic | Repo | Start branch |
 | --- | --- | --- | --- |
@@ -13,7 +13,7 @@
 | 06 | Testing | `spring-boot-db-access-lab` | `06-implementation` |
 | 07 | Redis Cache | `spring-boot-redis-cache-lab` | `07-implementation` |
 | 08 | Realtime WebSocket | `spring-boot-realtime-communication-lab` | `08-implementation` |
-| 09 | Docker/Runtime | `spring-boot-deployment-runtime-lab` | `10-answer` |
+| 09 | Docker/Runtime | `spring-boot-deployment-runtime-lab` | `09-answer` |
 | 10 | CI/CD Deployment | `spring-boot-deployment-runtime-lab` | `10-answer` |
 | 11 | Refactoring Foundation | `spring-boot-refactoring-foundation-lab` | `11-implementation` |
 | 12 | Event Driven | `spring-boot-event-driven-lab` | `12-implementation` |

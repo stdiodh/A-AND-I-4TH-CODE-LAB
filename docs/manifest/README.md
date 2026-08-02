@@ -37,7 +37,7 @@
 
 ## 수정 규칙
 
-1. 브랜치 규칙은 `main`, `NN-implementation`, `NN-answer`를 기본으로 유지합니다. 09·10은 `branchMode: answer-only`, `implementationBranch: null`, `answerBranch: 10-answer`를 사용합니다.
+1. 브랜치 규칙은 `main`, `NN-implementation`, `NN-answer`를 기본으로 유지합니다. 09·10은 `branchMode: answer-only`, `implementationBranch: null`을 사용하고 `answerBranch`는 각각 `09-answer`, `10-answer`로 둡니다.
 2. repoName, branchName, command를 추측으로 확정하지 않습니다.
 3. 확실하지 않은 값은 `null`로 두고 `notes`에 이유를 적습니다.
 4. 중앙 `docs/sequences/*`는 상세 이론 저장소가 아니므로 manifest 수정 때문에 대규모로 갈아엎지 않습니다.

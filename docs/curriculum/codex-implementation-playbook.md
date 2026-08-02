@@ -114,7 +114,7 @@ Codex는 시퀀스 작업 시 아래 브랜치 구조를 기본으로 사용합�
 
 즉, 단일 `implementation`, `answer` 브랜치를 계속 덮어쓰는 방식으로 운영하지 않습니다.
 
-단, 09·10은 manifest에 선언된 answer-only 예외입니다. 두 시퀀스에는 별도 starter를 만들지 않고 `10-answer`를 함께 사용합니다.
+단, 09·10은 manifest에 선언된 answer-only 예외입니다. 두 시퀀스에는 별도 starter를 만들지 않고 09는 `09-answer`, 10은 `10-answer`를 사용합니다.
 
 ### 1-4. 각 서브모듈의 `main` 브랜치는 안내 브랜치입니다
 
