@@ -137,7 +137,7 @@ README에 적힌 필독 문서 순서를 먼저 확인해야 합니다.
 - `NN-implementation`
 - `NN-answer`
 
-09·10은 배포 실행에 집중하는 answer-only 예외로, 별도 implementation 브랜치 없이 09는 `09-answer`, 10은 `10-answer`를 사용합니다.
+09·10은 배포 실행에 집중하는 main-only 예외로, 별도 implementation/answer 브랜치 없이 각 독립 저장소의 `main`을 사용합니다.
 
 그리고 브랜치가 바뀌면 아래 문서도 같이 바뀌어야 합니다.
 

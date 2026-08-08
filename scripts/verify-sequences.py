@@ -34,7 +34,6 @@ LEGACY_DOCS = [
 GUIDE_COMPAT_DOC = "docs/answer-guide.md"
 GUIDE_COMPAT_MAX_LINES = 25
 GUIDE_COMPAT_MARKERS = ("deprecated", "호환", "이전", "과거")
-BRANCH_FIELDS = ["guideBranch", "implementationBranch", "answerBranch"]
 MANUAL_DEFAULT_BRANCH_IDS: set[str] = set()
 
 
@@ -225,13 +224,17 @@ def check_sequence(sequence: dict[str, str | None], run_tests: bool) -> Sequence
 
     branch_mode = sequence.get("branchMode") or "standard"
     branch_refs: dict[str, tuple[str, str]] = {}
-    for field_name in BRANCH_FIELDS:
+    if branch_mode == "main-only":
+        branch_fields = ["guideBranch"]
+        result.add("INFO", "implementationBranch: null (main-only)")
+        result.add("INFO", "answerBranch: null (main-only)")
+    else:
+        branch_fields = ["guideBranch", "implementationBranch", "answerBranch"]
+
+    for field_name in branch_fields:
         branch = sequence.get(field_name)
         if not branch:
-            if branch_mode == "answer-only" and field_name == "implementationBranch":
-                result.add("INFO", "implementationBranch: null (answer-only)")
-            else:
-                result.add("FAIL", f"{field_name} field missing or null")
+            result.add("FAIL", f"{field_name} field missing or null")
             continue
         ref = resolve_branch_ref(repo, branch)
         if ref:

@@ -433,7 +433,7 @@ window.visualLabData = {
 
 ## 11. Shared Engine과 문서 동기화
 
-공통 `visual-lab.js`, `styles.css`, `assets/icons/*.svg`와 `assets/system-icons.svg`는 다음 8개 토픽 레포에 같은 내용으로 로컬 복제한다.
+공통 `visual-lab.js`, `styles.css`, `assets/icons/*.svg`와 `assets/system-icons.svg`는 다음 9개 토픽 레포에 같은 내용으로 로컬 복제한다.
 
 ```text
 aandi-prerequisite-bootcamp
@@ -441,12 +441,13 @@ spring-boot-rest-crud-lab
 spring-boot-db-access-lab
 spring-boot-redis-cache-lab
 spring-boot-realtime-communication-lab
-spring-boot-deployment-runtime-lab
+spring-boot-docker-runtime-lab
+spring-boot-cicd-deployment-lab
 spring-boot-refactoring-foundation-lab
 spring-boot-event-driven-lab
 ```
 
-공통 engine이나 icon asset을 바꾸면 8개 사본을 모두 갱신하고 hash를 비교한다.
+공통 engine이나 icon asset을 바꾸면 9개 사본을 모두 갱신하고 hash를 비교한다.
 한 레포를 다른 서브모듈의 runtime dependency로 만들거나 CDN, symlink, 새 package를 추가하지 않는다.
 
 핵심 data field, token, component state 또는 검증 방식이 바뀌면 중앙 design guide, content spec, implementation plan, review prompt와 validator를 실제 코드에 맞게 동기화한다.
@@ -463,7 +464,8 @@ for repo in \
   spring-boot-db-access-lab \
   spring-boot-redis-cache-lab \
   spring-boot-realtime-communication-lab \
-  spring-boot-deployment-runtime-lab \
+  spring-boot-docker-runtime-lab \
+  spring-boot-cicd-deployment-lab \
   spring-boot-refactoring-foundation-lab \
   spring-boot-event-driven-lab
 do

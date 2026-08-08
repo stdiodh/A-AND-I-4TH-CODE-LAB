@@ -12,9 +12,9 @@
 - `repoPath`: 중앙 레포 안의 서브모듈 경로입니다.
 - `repoUrl`: 원격 레포 URL입니다.
 - `guideBranch`: 가이드 브랜치입니다. 모든 토픽 레포는 `main`을 사용합니다.
-- `branchMode`: 기본값은 starter와 answer를 나누는 표준 방식입니다. `answer-only`는 별도 starter 없이 `answerBranch`를 실행·분석에 사용하는 예외입니다.
-- `implementationBranch`: 학생 시작 브랜치입니다. 표준 방식은 `NN-implementation`, answer-only 방식은 `null`을 사용합니다.
-- `answerBranch`: 표준 방식은 `NN-answer` 참고 정답이며, answer-only 방식은 실행·분석 브랜치입니다.
+- `branchMode`: 기본값은 starter와 answer를 나누는 표준 방식입니다. `main-only`는 독립 저장소의 `main` 하나로 문서·실행·배포를 관리하는 09·10 예외입니다.
+- `implementationBranch`: 학생 시작 브랜치입니다. 표준 방식은 `NN-implementation`, main-only 방식은 `null`을 사용합니다.
+- `answerBranch`: 표준 방식은 `NN-answer` 참고 정답이며, main-only 방식은 `null`을 사용합니다.
 - `sequenceDoc`: 중앙 시퀀스 문서 경로입니다.
 - `visualLabPath`: 해당 토픽 레포 안의 기존 Visual Lab 진입점입니다. 호환성을 위해 유지합니다.
 - `visualLabHubPath`: 해당 토픽 레포 안의 Visual Lab 허브 경로입니다.
@@ -37,7 +37,7 @@
 
 ## 수정 규칙
 
-1. 브랜치 규칙은 `main`, `NN-implementation`, `NN-answer`를 기본으로 유지합니다. 09·10은 `branchMode: answer-only`, `implementationBranch: null`을 사용하고 `answerBranch`는 각각 `09-answer`, `10-answer`로 둡니다.
+1. 브랜치 규칙은 `main`, `NN-implementation`, `NN-answer`를 기본으로 유지합니다. 09·10은 각 독립 저장소에서 `branchMode: main-only`, `implementationBranch: null`, `answerBranch: null`을 사용합니다.
 2. repoName, branchName, command를 추측으로 확정하지 않습니다.
 3. 확실하지 않은 값은 `null`로 두고 `notes`에 이유를 적습니다.
 4. 중앙 `docs/sequences/*`는 상세 이론 저장소가 아니므로 manifest 수정 때문에 대규모로 갈아엎지 않습니다.

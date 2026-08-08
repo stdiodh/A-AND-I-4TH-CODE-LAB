@@ -2,151 +2,86 @@
 
 ## 목표
 
-로컬에서 실행하던 Spring Boot 앱을 Docker와 운영 설정으로 실행 가능한 배포 단위로 묶습니다.
-로컬 실행과 컨테이너 실행의 차이를 확인합니다.
+로컬 Spring Boot 앱을 재현 가능한 JAR와 Docker image로 만들고, MySQL·Redis와 함께 EC2의 Docker Compose에서 실행합니다.
 
 ## 이 시퀀스에서 배우는 것
 
-- Spring Boot jar와 Docker image의 관계
-- Dockerfile 역할
-- 운영 profile과 환경변수
-- Docker Compose 운영 실행
-- GitHub Secrets로 민감한 값 분리
-- 배포 후 로그 확인
+- `app.jar`, Dockerfile과 image의 관계
+- 운영 profile과 환경변수 주입
+- app·MySQL·Redis의 Compose runtime
+- commit SHA image와 실행 revision 검증
+- main push 자동 배포와 rollback 경계
 
-## 사용 브랜치
+## 저장소와 브랜치
+
+09는 implementation/answer 브랜치를 사용하지 않는 독립 저장소입니다.
 
 ```bash
-git checkout 09-answer
+git clone https://github.com/stdiodh/spring-boot-docker-runtime-lab.git
+cd spring-boot-docker-runtime-lab
+git switch main
 ```
 
-09는 별도 starter 브랜치를 두지 않습니다. 이 시퀀스에서는 `09-answer`에 완성된 Docker Runtime과 HTTP 배포 계약을 실행하고 분석합니다.
-
-## 실습 전 확인
-
-- 토픽 레포: `spring-boot-deployment-runtime-lab`
-- 가이드 브랜치: `main`
-- 실행·분석 브랜치: `09-answer`
-- 이전 기준: `08-answer`
-- Docker가 실행 가능해야 합니다.
-- 실제 운영 비밀번호, JWT secret, OAuth secret, SMTP password는 코드에 쓰지 않습니다.
-- 운영 환경변수 이름은 토픽 레포의 `.env.example`을 기준으로 확인합니다.
+- 저장소: `spring-boot-docker-runtime-lab`
+- 실행·문서·배포 기준: `main`
+- 이전 학습 기준: 시퀀스 08
 
 ## 확인할 실행 계약
 
-1. `Dockerfile`에서 jar 실행 단위를 확인합니다.
-2. `application-prod.yaml`에서 운영 설정 자리를 확인합니다.
-3. 환경변수 예시값을 안전하게 정리합니다.
-4. 운영용 compose 파일을 확인합니다.
-5. jar를 빌드합니다.
-6. 컨테이너로 앱을 실행합니다.
-7. 로그와 컨테이너 상태를 확인합니다.
+1. `./gradlew clean test bootJar`가 `build/libs/app.jar`를 만듭니다.
+2. Actions가 `main`의 40자리 commit SHA를 image tag와 OCI revision으로 기록합니다.
+3. 운영 값은 GitHub `production` Environment에서 권한 `600`의 EC2 `.env`로 전달됩니다.
+4. Compose는 app, MySQL과 Redis를 만들고 app의 HTTP `8080`만 공개합니다.
+5. 배포 script는 상태 서비스를 보존하고 app만 exact SHA image로 갱신합니다.
+6. image reference, revision과 Actuator readiness가 모두 맞아야 성공합니다.
 
-## 실행 방법
+Git tag는 배포 시작점으로 사용하지 않습니다. `main` push가 자동 CD를 시작하고, 최초 fork 배포만 `workflow_dispatch`를 사용합니다.
 
-로컬 MySQL과 Redis 실행:
-
-```bash
-docker compose up -d
-./gradlew bootRun
-```
-
-컨테이너 배포 단위 확인:
-
-```bash
-./gradlew bootJar
-```
-
-운영 Compose 계약 확인:
-
-```bash
-docker compose \
-  --env-file .env.example \
-  -f deploy/compose.prod.yaml \
-  config --quiet
-```
-
-EC2에서는 `app`, `mysql`, `redis`만 Docker Compose로 실행합니다.
-외부에는 app의 `8080`만 노출하고 MySQL `3306`과 Redis `6379`는 공개하지 않습니다.
-이 구성이 09의 배포된 HTTP 기준입니다. Nginx, 도메인, 인증서와 HTTPS는 다음 `10-answer`에서 추가합니다.
-
-## 테스트 방법
-
-```bash
-./gradlew test
-```
-
-컨테이너 실행 단위는 아래 명령으로 함께 확인합니다.
+## 로컬 검증
 
 ```bash
 ./gradlew clean test bootJar
-docker build \
-  --build-arg APP_VERSION="$(git rev-parse HEAD)" \
-  -t aandi-runtime-lab:local \
-  .
+test -f build/libs/app.jar
+
 docker compose \
   --env-file .env.example \
   -f deploy/compose.prod.yaml \
   config --quiet
+
+bash -n scripts/ensure-compose.sh scripts/deploy.sh scripts/check-deploy.sh
 ```
 
-테스트가 확인하는 것:
+## fork에서 배포할 때
 
-- `./gradlew test`로 배포 전 애플리케이션 기본 동작을 확인합니다.
-- `docker build`로 jar가 컨테이너 이미지에 들어가는지 확인합니다.
-- 루트 `compose.yaml`은 로컬 MySQL과 Redis를 실행합니다.
-- `deploy/compose.prod.yaml`의 config 검사로 EC2의 app, MySQL, Redis 계약과 필수 환경변수를 확인합니다.
-- 실제 컨테이너 앱은 배포 tag workflow의 readiness 결과로 확인합니다.
+fork에는 원본 저장소의 Secrets, Variables와 Actions 활성화 상태가 복사되지 않습니다.
+반드시 본인의 Docker Hub 저장소, EC2와 GitHub `production` 설정을 사용합니다.
+필수 설정과 최초 실행 명령은 토픽 저장소 README를 기준으로 등록합니다.
 
-실패하면 먼저 볼 것:
+```bash
+gh workflow run deploy.yml \
+  --repo <fork-owner>/spring-boot-docker-runtime-lab \
+  --ref main
+```
 
-- test 실패와 Dockerfile 실패를 분리해서 읽습니다.
-- jar 파일 경로와 Dockerfile의 `COPY` 경로가 맞는지 확인합니다.
-- 로컬 compose 실행 후에는 MySQL과 Redis의 `docker compose ps`와 로그를 먼저 봅니다.
-- 운영 Compose config 실패 시 `.env.example`의 누락된 변수부터 확인합니다.
+이후 본인 fork의 `main`에 merge하거나 push하면 자동 배포됩니다.
+여러 fork가 같은 EC2를 공유하면 저장소별 concurrency로 충돌을 막을 수 없으므로 인프라도 분리합니다.
 
-완료 기준:
+## 실패와 rollback
 
-- `./gradlew test`가 통과합니다.
-- `docker build`가 성공합니다.
-- 운영 Compose config 검사가 통과합니다.
-
-## 확인할 API 또는 화면
-
-- `docker compose ps`
-- 로컬 MySQL·Redis 로그
-- 로컬 `bootRun` 실행 결과
-- Docker image 또는 jar 빌드 결과
-- 운영 profile에서 환경변수가 주입되는지 확인
-- `http://<EC2_HOST>:8080/actuator/health/readiness`
-- `http://<EC2_HOST>:8080/swagger-ui/index.html`
-
-## 자주 발생하는 문제
-
-- 로컬 실행과 컨테이너 실행을 같은 것으로 봅니다. 컨테이너는 실행 환경까지 묶습니다.
-- 운영 비밀값을 설정 파일에 직접 적습니다. 실제 값은 환경변수나 Secrets로 주입합니다.
-- 로컬 `docker compose up -d`가 운영 app까지 실행한다고 오해합니다. 루트 Compose는 로컬 MySQL과 Redis만 실행합니다.
-- jar 빌드 실패를 배포 문제로 오해합니다. 먼저 `./gradlew test`와 `bootJar`를 확인합니다.
+- test 실패: image를 게시하지 않습니다.
+- image 게시 실패: EC2에 연결하지 않습니다.
+- deploy 또는 verify 실패: 직전 `.env`와 image snapshot이 있으면 자동 복구합니다.
+- 최초 배포: 이전 snapshot이 없어 자동 rollback이 불가능할 수 있습니다.
+- 운영 이력 rollback: 잘못된 commit을 `git revert`하고 새 commit을 `main`에 push합니다.
 
 ## 완료 기준
 
-- jar가 빌드됩니다.
-- Dockerfile이 jar 실행 단위를 설명합니다.
-- 운영 설정이 환경변수 기반으로 분리됩니다.
-- `.env.example`과 운영 Compose가 같은 필수 환경변수 계약을 사용합니다.
-- EC2 Compose에서 MySQL과 Redis의 host port가 열리지 않습니다.
-- 컨테이너 상태와 로그를 확인했습니다.
-- `./gradlew test`가 통과합니다.
-
-## 브랜치 확인 방법
-
-별도 implementation 브랜치와 diff하지 않습니다. `09-answer`가 09 Docker Runtime과 HTTP 배포의 완성 기준입니다.
-
-```bash
-git branch --show-current
-```
+- 빌드, shell 문법과 Compose config가 통과합니다.
+- Docker Hub에는 배포 event의 40자리 commit SHA image가 존재합니다.
+- EC2 app container가 같은 image reference와 OCI revision을 실행합니다.
+- MySQL·Redis는 외부 port를 공개하지 않고 healthy입니다.
+- `http://<EC2_HOST>:8080/actuator/health/readiness`가 성공합니다.
 
 ## 다음 시퀀스
 
-다음은 `10. 자동화와 운영 흐름`입니다.
-수동 배포 흐름을 CI/CD workflow로 고정합니다.
+다음은 독립 저장소의 `10. 자동화와 운영 흐름`입니다. Nginx와 Certbot으로 공개 경계를 HTTPS로 전환합니다.
