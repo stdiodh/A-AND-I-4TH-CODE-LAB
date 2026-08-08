@@ -19,9 +19,13 @@
 	path = spring-boot-realtime-communication-lab
 	url = https://github.com/stdiodh/spring-boot-realtime-communication-lab.git
 	branch = main
-[submodule "spring-boot-deployment-runtime-lab"]
-	path = spring-boot-deployment-runtime-lab
-	url = https://github.com/stdiodh/spring-boot-deployment-runtime-lab.git
+[submodule "spring-boot-docker-runtime-lab"]
+	path = spring-boot-docker-runtime-lab
+	url = https://github.com/stdiodh/spring-boot-docker-runtime-lab.git
+	branch = main
+[submodule "spring-boot-cicd-deployment-lab"]
+	path = spring-boot-cicd-deployment-lab
+	url = https://github.com/stdiodh/spring-boot-cicd-deployment-lab.git
 	branch = main
 [submodule "spring-boot-refactoring-foundation-lab"]
 	path = spring-boot-refactoring-foundation-lab

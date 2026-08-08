@@ -23,7 +23,7 @@
 - 가이드 브랜치: `main`
 - 학생 시작 브랜치: `NN-implementation`
 - 참고 정답 브랜치: `NN-answer`
-- 09·10 예외: 두 시퀀스 모두 별도 starter 없이 09는 `09-answer`, 10은 `10-answer`를 실행·분석 브랜치로 사용합니다.
+- 09·10 예외: 각 시퀀스는 독립 저장소의 `main` 하나를 문서·실행·배포 기준으로 사용하며 implementation/answer 브랜치를 두지 않습니다.
 - legacy `implementation` / `answer`는 새 안내에 사용하지 않습니다.
 
 ## 문서 분리
@@ -81,7 +81,7 @@ python3 scripts/validate-visual-labs.py
 
 - `docs/manifest/sequences.yml` 존재 여부와 시퀀스 `00`~`12` 등록 여부
 - `sequenceDoc` 파일 존재 여부
-- `guideBranch: main`, 표준 `NN-implementation` / `NN-answer`, 09·10의 시퀀스별 answer-only 브랜치 규칙
+- `guideBranch: main`, 표준 `NN-implementation` / `NN-answer`, 09·10의 독립 저장소 `main-only` 규칙
 - `docs/sequences` 문서 번호 누락 여부
 - 중앙 README의 로컬 파일 링크 깨짐 여부
 - 루트 `docs/index.html` 생성 금지

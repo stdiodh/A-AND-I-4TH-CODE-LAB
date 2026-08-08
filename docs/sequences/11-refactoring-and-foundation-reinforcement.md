@@ -25,7 +25,7 @@ git checkout 11-implementation
 - 토픽 레포: `spring-boot-refactoring-foundation-lab`
 - 가이드 브랜치: `main`
 - 시작 브랜치: `11-implementation`
-- 이전 기준: `10-answer`
+- 이전 기준: 시퀀스 10 독립 저장소 `main`의 HTTPS 배포 계약
 - 리팩토링 전 `./gradlew test` 결과를 먼저 확인합니다.
 
 ## 구현할 TODO

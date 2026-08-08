@@ -41,24 +41,19 @@ git checkout 01-implementation
 git checkout -b <이름>
 ```
 
-09·10 배포 시퀀스는 별도 starter가 없는 예외입니다. 09는 HTTP 배포 기준인 `09-answer`, 10은 Nginx와 HTTPS를 추가한 `10-answer`를 사용합니다.
+09·10 배포 시퀀스는 별도 starter와 answer 브랜치가 없는 예외입니다. 각 독립 저장소의 `main`이 문서, 실행 코드와 배포 기준입니다.
 
 ```bash
-git clone https://github.com/stdiodh/spring-boot-deployment-runtime-lab.git
-cd spring-boot-deployment-runtime-lab
+git clone https://github.com/stdiodh/spring-boot-docker-runtime-lab.git
+cd spring-boot-docker-runtime-lab
+git switch main
+
+git clone https://github.com/stdiodh/spring-boot-cicd-deployment-lab.git
+cd spring-boot-cicd-deployment-lab
+git switch main
 ```
 
-09 Docker Runtime을 확인할 때:
-
-```bash
-git checkout 09-answer
-```
-
-10 Nginx + HTTPS를 확인할 때:
-
-```bash
-git checkout 10-answer
-```
+fork에서 직접 배포하려면 각 토픽 저장소 README를 기준으로 본인의 Docker Hub, EC2와 GitHub `production` 설정을 등록합니다. fork에는 원본 저장소의 Secrets, Variables와 Actions 활성화 상태가 복사되지 않습니다. 최초 배포는 `main`을 대상으로 수동 workflow를 실행하고, 이후에는 본인 fork의 `main`에 merge하거나 push할 때 자동 배포됩니다.
 
 ## 실행과 테스트
 
@@ -103,7 +98,7 @@ http://localhost:8080
 
 처음부터 정답 브랜치를 보지 않습니다.
 막혔거나 실습을 마친 뒤에만 같은 번호의 `NN-answer`와 비교합니다.
-09·10은 answer-only 시퀀스이므로 starter와의 diff는 없습니다. 각 브랜치를 실행하고 `09-answer..10-answer` diff로 HTTP에서 HTTPS로 바뀌는 계약을 확인합니다.
+09·10은 main-only 시퀀스이므로 answer diff 대신 `main`의 workflow 실행과 runtime 검증 결과를 확인합니다.
 
 ```bash
 git fetch origin

@@ -521,7 +521,7 @@ compact context bar
 
 ### 7.6 Shared Engine 로컬 복제
 
-공통 `visual-lab.js`, `styles.css`, `assets/icons/*.svg`와 `assets/system-icons.svg`는 다음 8개 토픽 레포에 같은 내용으로 둔다.
+공통 `visual-lab.js`, `styles.css`, `assets/icons/*.svg`와 `assets/system-icons.svg`는 다음 9개 토픽 레포에 같은 내용으로 둔다.
 
 ```text
 aandi-prerequisite-bootcamp
@@ -529,7 +529,8 @@ spring-boot-rest-crud-lab
 spring-boot-db-access-lab
 spring-boot-redis-cache-lab
 spring-boot-realtime-communication-lab
-spring-boot-deployment-runtime-lab
+spring-boot-docker-runtime-lab
+spring-boot-cicd-deployment-lab
 spring-boot-refactoring-foundation-lab
 spring-boot-event-driven-lab
 ```
@@ -537,7 +538,7 @@ spring-boot-event-driven-lab
 한 레포의 파일을 다른 서브모듈에서 runtime import하지 않는다.
 CDN, symlink, 새 package 대신 동일한 engine을 각 레포에 로컬 복제해 GitHub Pages 상대 경로를 유지한다.
 
-공통 engine이나 icon asset을 변경하면 8개 사본을 모두 동기화하고 hash가 같은지 확인한다.
+공통 engine이나 icon asset을 변경하면 9개 사본을 모두 동기화하고 hash가 같은지 확인한다.
 시퀀스 고유 구조는 공통 engine을 fork하지 않고 `workbench.kind`와 canonical 데이터로 표현한다.
 
 ## 8. 구현 단계
@@ -602,7 +603,8 @@ for repo in \
   spring-boot-db-access-lab \
   spring-boot-redis-cache-lab \
   spring-boot-realtime-communication-lab \
-  spring-boot-deployment-runtime-lab \
+  spring-boot-docker-runtime-lab \
+  spring-boot-cicd-deployment-lab \
   spring-boot-refactoring-foundation-lab \
   spring-boot-event-driven-lab
 do

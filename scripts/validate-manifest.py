@@ -19,10 +19,7 @@ MANIFEST = ROOT / "docs" / "manifest" / "sequences.yml"
 README = ROOT / "README.md"
 SEQUENCE_DIR = ROOT / "docs" / "sequences"
 EXPECTED_IDS = {f"{index:02d}" for index in range(13)}
-ANSWER_ONLY_BRANCHES = {
-    "09": "09-answer",
-    "10": "10-answer",
-}
+MAIN_ONLY_IDS = {"09", "10"}
 REQUIRED_FIELDS = {
     "id",
     "title",
@@ -169,15 +166,14 @@ def validate_sequences(result: Result, sequences: list[dict[str, str | None]]) -
             continue
 
         branch_mode = sequence.get("branchMode", "standard")
-        answer_only_branch = ANSWER_ONLY_BRANCHES.get(sequence_id)
-        if answer_only_branch:
-            if branch_mode != "answer-only":
+        if sequence_id in MAIN_ONLY_IDS:
+            if branch_mode != "main-only":
                 add_issue(
                     result,
                     "FAIL",
                     MANIFEST,
                     f"sequence {sequence_id} branchMode is {branch_mode!r}",
-                    "시퀀스 09와 10은 branchMode: answer-only를 사용합니다.",
+                    "시퀀스 09와 10은 branchMode: main-only를 사용합니다.",
                 )
             if sequence.get("implementationBranch") is not None:
                 add_issue(
@@ -185,15 +181,15 @@ def validate_sequences(result: Result, sequences: list[dict[str, str | None]]) -
                     "FAIL",
                     MANIFEST,
                     f"sequence {sequence_id} implementationBranch is {sequence.get('implementationBranch')!r}",
-                    "answer-only 시퀀스의 implementationBranch는 null이어야 합니다.",
+                    "main-only 시퀀스의 implementationBranch는 null이어야 합니다.",
                 )
-            if sequence.get("answerBranch") != answer_only_branch:
+            if sequence.get("answerBranch") is not None:
                 add_issue(
                     result,
                     "FAIL",
                     MANIFEST,
                     f"sequence {sequence_id} answerBranch is {sequence.get('answerBranch')!r}",
-                    f"answer-only 시퀀스 {sequence_id}의 answerBranch는 {answer_only_branch}이어야 합니다.",
+                    "main-only 시퀀스의 answerBranch는 null이어야 합니다.",
                 )
         else:
             expected_implementation = f"{sequence_id}-implementation"
