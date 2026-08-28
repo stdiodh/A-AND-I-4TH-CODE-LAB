@@ -221,7 +221,7 @@ sequences:
     visualLabPath: "docs/visual-lab/index.html"
     visualLabHubPath: "docs/visual-lab/index.html"
     visualLabSequencePath: "docs/visual-lab/sequences/08/index.html"
-    runCommand: "docker compose up -d && ./gradlew bootRun"
+    runCommand: "docker compose up -d mysql && ./gradlew bootRun"
     testCommand: "./gradlew test"
     swaggerPath: null
     prerequisites:
@@ -233,6 +233,7 @@ sequences:
     status: "ready"
     notes:
       - "테스트 페이지 경로는 /realtime-demo.html입니다."
+      - "Spring simple broker는 Redis를 사용하지 않지만 기본 애플리케이션의 JPA context에는 MySQL이 필요합니다."
       - "Realtime WebSocket 레포의 Visual Lab은 main 브랜치의 docs/visual-lab/index.html에 있습니다."
 
   - id: "09"

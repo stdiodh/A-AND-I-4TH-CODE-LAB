@@ -2,104 +2,121 @@
 
 ## 목표
 
-HTTP 요청/응답 흐름을 넘어 WebSocket/STOMP로 연결, 구독, 발행 흐름을 구현합니다.
-서버가 해당 topic을 구독한 session에 메시지를 보내는 구조를 확인합니다.
+다음 한 흐름을 구현하고 두 독립 session의 수신 결과로 확인합니다.
 
-## 이 시퀀스에서 배우는 것
+```text
+CONNECT
+→ SUBSCRIBE
+→ SEND
+→ @MessageMapping
+→ TOPIC BROADCAST
+→ RECEIVE
+→ DISCONNECT
+```
 
-- HTTP와 WebSocket의 차이
-- WebSocket 연결 endpoint
-- STOMP 구독과 발행
-- topic broadcast 흐름
-- 테스트 페이지에서 connect/send/receive 확인
+완성형 채팅, 메시지 저장, 인증, 채팅방, 개인 메시지는 이 시퀀스의 범위가 아닙니다.
 
-## 시작 브랜치
+## 브랜치
+
+- `main`: 개념 가이드와 정적 Visual Lab
+- `08-implementation`: Live Lab과 테스트 기반이 준비된 학생 시작점
+- `08-answer`: WebSocket/STOMP 설정과 handler가 완성된 비교 기준
 
 ```bash
 git checkout 08-implementation
 ```
 
-## 실습 전 확인
+## 학생 TODO
 
-- 토픽 레포: `spring-boot-realtime-communication-lab`
-- 가이드 브랜치: `main`
-- 시작 브랜치: `08-implementation`
-- 이전 기준: `07-answer`
-- MySQL과 Redis가 필요한 기존 기능이 함께 실행될 수 있습니다.
+1. `WebSocketConfig.registerStompEndpoints(...)`에 native `/ws-chat` endpoint를 등록합니다.
+2. `WebSocketConfig.configureMessageBroker(...)`에 application prefix `/app`과 simple broker prefix `/topic`을 설정합니다.
+3. `WebSocketController`에 `/chat.send` handler와 `/topic/chat` broadcast를 완성합니다.
 
-## 구현할 TODO
+`ChatMessage`, 자동 테스트, `realtime-demo.html`은 제공 코드이며 학생 수정 범위가 아닙니다.
 
-1. WebSocket/STOMP 설정을 확인합니다.
-2. 연결 endpoint를 확인합니다.
-3. 메시지 DTO를 작성합니다.
-4. 클라이언트가 topic을 구독하는 흐름을 확인합니다.
-5. 메시지 발행 API 또는 STOMP handler를 연결합니다.
-6. 서버가 topic으로 broadcast하는 흐름을 확인합니다.
-7. 테스트 페이지에서 연결, 발행, 수신을 확인합니다.
+## 테스트
 
-## 실행 방법
-
-```bash
-docker compose up -d
-./gradlew bootRun
-```
-
-## 테스트 방법
+macOS/Linux:
 
 ```bash
 ./gradlew test
 ```
 
-테스트가 확인하는 것:
+Windows CMD는 `gradlew.bat test`, PowerShell은 `.\gradlew.bat test`를 사용합니다.
 
-- 기존 애플리케이션 context와 Service 단위 테스트가 계속 통과하는지 확인합니다.
-- 실시간 데모 페이지와 native WebSocket endpoint 정보가 인증 없이 열리는지 확인합니다.
-- WebSocket 연결, topic 구독, 발행, broadcast 수신은 테스트 페이지에서 직접 확인합니다.
-- 실제 STOMP 메시지 왕복 자동화는 현재 답안 범위에 포함되지 않습니다.
+테스트는 H2와 임의 포트를 사용하므로 Docker 없이 실행됩니다.
 
-실패하면 먼저 볼 것:
+- 정적 Live Lab의 Client A/B와 destination 계약
+- native WebSocket session 두 개의 연결
+- 서버의 `SessionSubscribeEvent`를 통한 두 topic 구독 등록
+- `/app/chat.send` 전송과 handler 실행
+- 두 구독 session의 동일 `MESSAGE` 수신
 
-- connect가 완료되기 전에 subscribe나 send를 실행하지 않았는지 확인합니다.
-- 구독 경로와 발행 경로가 서로 다른 역할로 설정되어 있는지 봅니다.
-- 자동화 테스트를 확장한다면 timeout과 메시지 타입을 함께 확인합니다.
+starter에서는 TODO에 직접 연결된 context, STOMP, handler 테스트만 실패합니다.
 
-완료 기준:
+## 애플리케이션 실행
 
-- `./gradlew test`가 통과합니다.
-- 테스트 페이지에서 연결, 구독, 발행, 수신을 직접 확인했습니다.
+Spring simple broker는 애플리케이션 프로세스 안에서 동작하며 Redis를 사용하지 않습니다.
+다만 현재 기본 애플리케이션은 이전 시퀀스에서 상속된 JPA context 때문에 MySQL이 필요합니다.
 
-## 확인할 API 또는 화면
+07의 `aandi-mysql`이 실행 중이면 재사용합니다. 없다면 MySQL만 시작합니다.
 
-- 테스트 페이지: `http://localhost:8080/realtime-demo.html`
+```bash
+docker compose up -d mysql
+./gradlew bootRun
+```
+
+Windows에서는 두 번째 명령을 CMD의 `gradlew.bat bootRun` 또는 PowerShell의 `.\gradlew.bat bootRun`으로 바꿉니다.
+구체적인 포트·컨테이너 충돌 복구는 토픽 레포 `README.md`를 따릅니다.
+
+## Live Lab
+
+애플리케이션 실행 후 다음 페이지를 엽니다.
+
+```text
+http://localhost:8080/realtime-demo.html
+```
+
+페이지의 읽기 전용 계약:
+
 - WebSocket endpoint: `/ws-chat`
-- topic 구독 상태
-- 메시지 발행 후 수신 결과
+- application destination: `/app/chat.send`
+- topic destination: `/topic/chat`
+- payload: `sender`, `content`
 
-## 자주 발생하는 문제
+브라우저 native WebSocket으로 STOMP frame을 직접 처리하므로 SockJS, CDN, 별도 프론트엔드 서버가 필요하지 않습니다.
 
-- HTTP처럼 요청을 보내면 바로 응답이 온다고 생각합니다. WebSocket은 연결을 유지합니다.
-- 구독 전에 메시지를 발행합니다. 먼저 connect와 subscribe를 확인합니다.
-- topic 경로와 발행 경로를 혼동합니다. 구독 경로와 전송 경로를 분리해서 봅니다.
-- 브라우저 테스트 페이지에서 연결 상태를 확인하지 않고 메시지만 보냅니다.
-- 개발용 localhost Origin 설정을 운영에 그대로 사용합니다. 운영에서는 `APP_WEBSOCKET_ALLOWED_ORIGIN_PATTERNS`를 실제 프런트 Origin으로 제한합니다.
+## A/B 실험
+
+1. Client A를 연결합니다.
+2. Client B를 연결합니다.
+3. A와 B가 같은 topic을 구독합니다.
+4. A가 메시지를 보냅니다.
+5. A와 B가 모두 수신하는지 확인합니다.
+6. B의 구독을 해제합니다.
+7. A가 다시 메시지를 보냅니다.
+8. A만 수신하는지 확인합니다.
+9. A의 연결을 종료합니다.
+10. 종료 후 A의 Send가 비활성인지 확인합니다.
+
+Spring simple broker는 `SUBSCRIBE` `RECEIPT`를 지원하지 않습니다.
+Live Lab의 구독 표시는 frame 전송 상태이며, 실제 `MESSAGE` 수신이 브라우저에서 확인하는 등록 증거입니다.
 
 ## 완료 기준
 
-- 클라이언트가 WebSocket에 연결됩니다.
-- topic을 구독한 뒤 메시지를 받을 수 있습니다.
-- 메시지 발행 후 해당 topic을 구독한 session에 broadcast됩니다.
-- HTTP 요청/응답과 WebSocket 흐름의 차이를 설명할 수 있습니다.
-- `./gradlew test`가 통과합니다.
+- `08-answer`의 `./gradlew test`가 모두 통과합니다.
+- Live Lab A/B 실험 10단계를 확인했습니다.
+- 연결, STOMP session, topic subscription을 서로 다른 상태로 설명할 수 있습니다.
+- Redis가 이번 STOMP broker가 아님을 설명할 수 있습니다.
 
-## 정답과 비교하는 방법
-
-막혔거나 실습을 마친 뒤에만 참고 정답과 비교합니다.
+## 정답과 비교
 
 ```bash
 git diff 08-implementation..08-answer
 ```
 
+비교 범위는 endpoint, 두 prefix, handler/broadcast의 세 TODO뿐입니다.
+
 ## 다음 시퀀스
 
 다음은 `09. 배포와 실행 환경`입니다.
-애플리케이션을 Docker와 운영 설정으로 실행 가능한 단위로 묶습니다.
